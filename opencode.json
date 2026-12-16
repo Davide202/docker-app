@@ -1,0 +1,36 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "provider": {
+    "ollama": {
+      "npm": "@ai-sdk/openai-compatible",
+      "options": {
+        "baseURL": "http://localhost:11434/v1"
+      },
+      "models": {
+        "qwen3.5:27b": {
+          "limit": {
+            "context": 64000,
+            "output": 16384
+          }
+        },
+        "qwen3.5:9b": {
+          "limit": {
+            "context": 64000,
+            "output": 16384
+          }
+        }
+      }
+    }
+  },
+  "model": "ollama/qwen3.5:27b",
+  "agent": {
+    "architect": {
+      "model": "ollama/qwen3.5:27b",
+      "description": "Architetto. Vede tutti i progetti, scrive task, verifica coerenza."
+    },
+    "app-builder": {
+      "model": "ollama/qwen3.5:9b",
+      "description": "Scrive l'applicazione, la testa e verifica il funzionamento"
+    }
+  }
+}
