@@ -1,36 +1,46 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  "provider": {
+  "model": "ollama/qwen35-9b-32k",
+  "providers": {
     "ollama": {
-      "npm": "@ai-sdk/openai-compatible",
-      "options": {
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
         "baseURL": "http://localhost:11434/v1"
       },
       "models": {
-        "qwen3.5:27b": {
+        "qwen35-9b-32k": {
+          "name": "Qwen 3.5 9B 32K",
           "limit": {
-            "context": 64000,
+            "context": 32768,
             "output": 16384
+          },
+          "settings": {
+            "reasoningEffort": "none"
+          },
+          "body": {
+            "reasoning_effort": "none"
+          },
+          "compatibility": {
+            "reasoningField": "reasoning"
           }
         },
-        "qwen3.5:9b": {
+        "qwen35-27b-32k": {
+          "name": "Qwen 3.5 27B 32K",
           "limit": {
-            "context": 64000,
+            "context": 32768,
             "output": 16384
+          },
+          "settings": {
+            "reasoningEffort": "none"
+          },
+          "body": {
+            "reasoning_effort": "none"
+          },
+          "compatibility": {
+            "reasoningField": "reasoning"
           }
         }
       }
-    }
-  },
-  "model": "ollama/qwen3.5:27b",
-  "agent": {
-    "architect": {
-      "model": "ollama/qwen3.5:27b",
-      "description": "Architetto. Vede tutti i progetti, scrive task, verifica coerenza."
-    },
-    "app-builder": {
-      "model": "ollama/qwen3.5:9b",
-      "description": "Scrive l'applicazione, la testa e verifica il funzionamento"
     }
   }
 }

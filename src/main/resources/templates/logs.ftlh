@@ -4,7 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Docker Manager - Container Logs</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<#--    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">-->
+    <link href="/css_bootstrap.css" rel="stylesheet">
 </head>
 <body class="bg-light">
 
@@ -33,6 +34,14 @@
     </div>
 
     <#if container??>
+        <form method="get" style="display: inline;">
+            <select name="tail" onchange="this.form.submit()">
+                <option value="200"<#if tail == 200> selected</#if>>200 righe</option>
+                <option value="500"<#if tail == 500> selected</#if>>500 righe</option>
+                <option value="1000"<#if tail == 1000> selected</#if>>1000 righe</option>
+                <option value="5000"<#if tail == 5000> selected</#if>>5000 righe</option>
+            </select>
+        </form>
         <div class="card bg-dark text-light shadow-sm">
             <div class="card-header border-secondary d-flex justify-content-between">
                 <span>Console Output</span>
@@ -40,8 +49,9 @@
             </div>
             <div class="card-body">
                 <#if logs?has_content>
-                    <pre class="mb-0" style="max-height: 600px; overflow-y: auto; font-size: 0.875rem;"><#list logs as line>${line}
-</#list></pre>
+                    <pre id="logBox" class="mb-0" style="max-height: 600px; overflow-y: auto; font-size: 0.875rem;">
+                        <#list logs as line>${line}</#list>
+                    </pre>
                 <#else>
                     <p class="text-secondary mb-0">Nessun log disponibile per questo container.</p>
                 </#if>
@@ -54,5 +64,13 @@
     </#if>
 </div>
 
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        var logBox = document.getElementById('logBox');
+        if (logBox) {
+            logBox.scrollTop = logBox.scrollHeight;
+        }
+    });
+</script>
 </body>
 </html>

@@ -19,8 +19,6 @@ public class DockerContainer {
     private String status;
     private List<String> ports;
 
-
-
     public static DockerContainer build(Container container){
         DockerContainer dockerContainer = new DockerContainer();
         dockerContainer.setId(container.getId());

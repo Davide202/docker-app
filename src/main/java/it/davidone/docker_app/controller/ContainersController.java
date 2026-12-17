@@ -46,11 +46,12 @@ public class ContainersController {
     }
 
     @GetMapping("/{id}/logs")
-    public String showLogs(@PathVariable String id, Model model) {
+    public String showLogs(@PathVariable String id, Model model, @RequestParam(defaultValue = "200") int tail) {
         DockerContainer container = containerService.getContainer(id);
         if (container != null) {
             model.addAttribute("container", container);
-            model.addAttribute("logs", containerService.getLogs(container));
+            model.addAttribute("logs", containerService.getLogs(container, tail));
+            model.addAttribute("tail", tail);
         }
         return "logs";
     }
