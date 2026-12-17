@@ -2,9 +2,6 @@ package it.davidone.docker_app.controller;
 
 import it.davidone.docker_app.dto.DockerContainer;
 import it.davidone.docker_app.service.ContainerService;
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -42,6 +39,24 @@ public class ContainersController {
     @PostMapping("/delete/{id}")
     public String deleteSingle(@PathVariable String id, Model model) {
         containerService.removeContainer(id);
+        return "redirect:/containers";
+    }
+
+    @PostMapping("/start/{id}")
+    public String startSingle(@PathVariable String id, Model model) {
+        containerService.startContainer(id);
+        return "redirect:/containers";
+    }
+
+    @PostMapping("/stop/{id}")
+    public String stopSingle(@PathVariable String id, Model model) {
+        containerService.stopContainer(id);
+        return "redirect:/containers";
+    }
+
+    @PostMapping("/restart/{id}")
+    public String restartSingle(@PathVariable String id, Model model) {
+        containerService.restartContainer(id);
         return "redirect:/containers";
     }
 

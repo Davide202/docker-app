@@ -32,6 +32,15 @@ public class ContainerService {
     public void removeContainer(String containerId) {
         dockerClient.removeContainerCmd(containerId).exec();
     }
+    public void startContainer(String containerId) {
+        dockerClient.startContainerCmd(containerId).exec();
+    }
+    public void stopContainer(String containerId) {
+        dockerClient.stopContainerCmd(containerId).exec();
+    }
+    public void restartContainer(String containerId) {
+        dockerClient.restartContainerCmd(containerId).exec();
+    }
     public DockerContainer getContainer(String containerId) {
         return getContainers(Collections.singleton(containerId)).stream().findFirst().orElse(null);
     }

@@ -83,6 +83,29 @@
                                     <a href="/containers/${container.id}/logs" class="btn btn-sm btn-outline-primary">
                                         Logs
                                     </a>
+                                    <#if container.status?lower_case?starts_with('up')>
+                                        <button type="submit"
+                                                formaction="/containers/stop/${container.id}"
+                                                formmethod="post"
+                                                class="btn btn-sm btn-outline-warning"
+                                                onclick="return confirm('Fermare il container ${container.id?truncate(12, '')}?')">
+                                            Stop
+                                        </button>
+                                        <button type="submit"
+                                                formaction="/containers/restart/${container.id}"
+                                                formmethod="post"
+                                                class="btn btn-sm btn-outline-info"
+                                                onclick="return confirm('Riavviare il container ${container.id?truncate(12, '')}?')">
+                                            Restart
+                                        </button>
+                                    <#else>
+                                        <button type="submit"
+                                                formaction="/containers/start/${container.id}"
+                                                formmethod="post"
+                                                class="btn btn-sm btn-outline-success">
+                                            Avvia
+                                        </button>
+                                    </#if>
                                     <button type="submit"
                                             formaction="/containers/delete/${container.id}"
                                             formmethod="post"
