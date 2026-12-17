@@ -16,19 +16,33 @@ public class DockerImage {
     private String tag;
     private String size;
     private String created;
-    public String getFullName() { return name + ":" + tag; }
+    public String getFullName() {
+        if (this.name == null || this.name.isEmpty()) {
+            return this.tag;
+        }
+        return this.name + ":" + this.tag;
+    }
 
     public static DockerImage build(Image image) {
         DockerImage dockerImage = new DockerImage();
 
         dockerImage.setId(image.getId());
 
-        dockerImage.setName(image.getParentId());
-
-        if (image.getRepoTags() != null) {
-            dockerImage.setTag(
-                    String.join(":", image.getRepoTags())
-            );
+        String[] repoTags = image.getRepoTags();
+        if (repoTags != null && repoTags.length > 0) {
+            String firstTag = repoTags[0];
+            System.out.println("[DEBUG] firstTag='" + firstTag + "' length=" + firstTag.length());
+            int colonIndex = firstTag.lastIndexOf(':');
+            if (colonIndex > 0) {
+                String namePart = firstTag.substring(0, colonIndex);
+                String tagPart = firstTag.substring(colonIndex + 1);
+                System.out.println("[DEBUG] name='" + namePart + "' tag='" + tagPart + "'");
+                dockerImage.setName(namePart);
+                dockerImage.setTag(tagPart);
+            } else {
+                dockerImage.setName(firstTag);
+                dockerImage.setTag("latest");
+            }
         }
 
         if (image.getSize() != null) {

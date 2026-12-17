@@ -23,10 +23,13 @@
 <div class="container">
     <div class="d-flex justify-content-between align-items-center mb-3">
         <h2>Containers</h2>
-        <button type="submit" form="bulkDeleteForm" class="btn btn-danger"
-                onclick="return confirm('Eliminare i container selezionati?')">
-            Elimina selezionati
-        </button>
+        <div class="d-flex gap-2">
+            <a href="/containers/create" class="btn btn-primary">Nuovo container</a>
+            <button type="submit" form="bulkDeleteForm" class="btn btn-danger"
+                    onclick="return confirm('Eliminare i container selezionati?')">
+                Elimina selezionati
+            </button>
+        </div>
     </div>
 
     <form id="bulkDeleteForm" action="/containers/delete" method="post">

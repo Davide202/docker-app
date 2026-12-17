@@ -26,7 +26,9 @@
             <h2 class="mb-0">Logs Container</h2>
             <#if container??>
                 <small class="text-muted">
-                    ID: <code>${container.id}</code> | Immagine: <strong>${container.image!'-'}</strong>
+                    <span>ID: <code>${container.id}</code> |</span>
+                    <span>Nome: <strong>${container.name[0]!'-'}</strong> |</span>
+                    <span>Immagine: <strong>${container.image!'-'}</strong> </span>
                 </small>
             </#if>
         </div>
@@ -34,14 +36,17 @@
     </div>
 
     <#if container??>
-        <form method="get" style="display: inline;">
-            <select name="tail" onchange="this.form.submit()">
-                <option value="200"<#if tail == 200> selected</#if>>200 righe</option>
-                <option value="500"<#if tail == 500> selected</#if>>500 righe</option>
-                <option value="1000"<#if tail == 1000> selected</#if>>1000 righe</option>
-                <option value="5000"<#if tail == 5000> selected</#if>>5000 righe</option>
-            </select>
-        </form>
+        <div class="d-flex gap-2">
+            <form method="get" style="display: inline;">
+                <select name="tail" onchange="this.form.submit()">
+                    <option value="200"<#if tail == 200> selected</#if>>200 righe</option>
+                    <option value="500"<#if tail == 500> selected</#if>>500 righe</option>
+                    <option value="1000"<#if tail == 1000> selected</#if>>1000 righe</option>
+                    <option value="5000"<#if tail == 5000> selected</#if>>5000 righe</option>
+                </select>
+            </form>
+            <a href="/containers/download-logs/${container.id}" class="btn btn-outline-primary btn-sm">Download Log</a>
+        </div>
         <div class="card bg-dark text-light shadow-sm">
             <div class="card-header border-secondary d-flex justify-content-between">
                 <span>Console Output</span>

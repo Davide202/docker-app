@@ -13,9 +13,9 @@ Se l'agente @app-builder termina correttamente un sotto-task passa al successivo
 se l'agente @app-builder termina in errore un sotto-task prova a semplificare il sotto-task o a descriverlo meglio modificando il relativo file di sotto-task.
 
 
-Lavoro 06: download dei log del container.
-Obiettivo: nella pagina dei log, un pulsante "Scarica log" che scarica un file .log con TUTTI i log del container dalla creazione, senza limite di righe.
-Vincoli: endpoint GET /containers/{id}/logs/download nel controller esistente, risposta come allegato (Content-Disposition attachment, nome file con id container e estensione .log), metodo nuovo nel service esistente riusando il pattern di getLogs ma senza withTail, pulsante come semplice link nella vista logs esistente. Niente file nuovi di codice.
+# Lavoro 06: download dei log del container.
+## Obiettivo: nella pagina dei log, un pulsante "Scarica log" che scarica un file .log con TUTTI i log del container dalla creazione, senza limite di righe.
+## Vincoli: endpoint GET /containers/{id}/logs/download nel controller esistente, risposta come allegato (Content-Disposition attachment, nome file con id container e estensione .log), metodo nuovo nel service esistente riusando il pattern di getLogs ma senza withTail, pulsante come semplice link nella vista logs esistente. Niente file nuovi di codice.
 Prima leggi tu i 3 file coinvolti per ricavare percorsi, nomi e stringhe esatte.
 Poi spezza in piccoli sotto-task, uno per file, ognuno in tasks/06-1.md, tasks/06-2.md, ecc. (cartella tasks, mai .tasks). Ogni sotto-task contiene SOLO: percorso esatto del file, oldString corta (max 3 righe) e newString esatta. Niente descrizioni in prosa.
 Delega a @app-builder un sotto-task alla volta, passandogli solo il percorso del file task. Aspetta l'esito prima del successivo.
